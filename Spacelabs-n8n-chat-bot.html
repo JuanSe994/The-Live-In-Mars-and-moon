@@ -126,11 +126,11 @@
       <div class="sl-h-icon">🪐</div>
       <div>
         <div class="sl-h-title">
-          <span>SpaceLabs™ [v1.7 FULL]</span>
+          <span>SpaceLabs™ [v1.8 BETA]</span>
           <span class="sl-badge">❄️ SOLSTICIO MARCIANO</span>
           <span class="sl-dot"></span>
         </div>
-        <div class="sl-h-sub">Estación de Diseño Marciano • House in Space</div>
+        <div class="sl-h-sub">Estación de Diseño y simulacion marcianlo • TLIMM</div>
       </div>
     </div>
     <button type="button" class="sl-btn-reset" onclick="slReset()">↻ Reiniciar</button>
@@ -140,17 +140,17 @@
 
   <div class="sl-loading" id="slLoading">
     <div class="sl-spin"></div>
-    <span>SpaceLabs™ está sintetizando regolito y planos navideños... ✨</span>
+    <span>SpaceLabs™ está pensando... ✨</span>
   </div>
 
   <div class="sl-shortcuts" id="slShortcuts">
-    <button type="button" class="sl-s-btn" onclick="slSend('Crea un hogar navideño en Marte')">Hogar navideño en Marte 🔴🎄</button>
-    <button type="button" class="sl-s-btn" onclick="slSend('Crea una base invernal en la Luna')">Base invernal en la Luna 🌕❄️</button>
-    <button type="button" class="sl-s-btn" onclick="slSend('Crea una nave espacial de exploración')">Nave espacial de exploración 🚀✨</button>
+    <button type="button" class="sl-s-btn" onclick="slSend('Crea una simulacion analoga navideña en Marte')">simulacion analoga navideña en Marte 🔴🎄</button>
+    <button type="button" class="sl-s-btn" onclick="slSend('Crea una simulacion analoga navideña en la Luna')">simulacion analoga navideña en la Luna 🌕❄️</button>
+    <button type="button" class="sl-s-btn" onclick="slSend('Crea una nave espacial de exploración navideña')">Nave espacial de exploración navideña 🚀✨</button>
   </div>
 
   <div class="sl-bar">
-    <input type="text" id="slInp" class="sl-inp" placeholder="Describe tu hábitat marciano o base navideña..." maxlength="300" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();slSend();}">
+    <input type="text" id="slInp" class="sl-inp" placeholder="Escribe lo que simules..." maxlength="300" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();slSend();}">
     <button type="button" class="sl-send" onclick="slSend()">➤</button>
   </div>
 </div>
@@ -167,7 +167,7 @@
   let cargando = false;
   let mensajes = JSON.parse(localStorage.getItem(STORE) || "[]");
   if (!mensajes.length) {
-    mensajes = [{ t: "¡Felices fiestas en el Planeta Rojo! 🎄🔴 Escribe o elige un atajo para diseñar tu hábitat en Marte o la Luna. 🚀✨", u: false }];
+    mensajes = [{ t: "¡Felices fiestas en el Planeta Rojo! 🎄🔴 Escribe o elige un atajo para diseñar|simular tu hábitat en Marte o la Luna. 🚀✨", u: false }];
   }
 
   const snowEl = document.getElementById("slSnow");
@@ -262,7 +262,7 @@
       } catch (e) {}
       mensajes.push({ t: out, u: false });
     } catch (err) {
-      mensajes.push({ t: "Error de conexión con SpaceLabs™ (" + err.message + "). Verifica n8n y ngrok.", u: false });
+      mensajes.push({ t: "Error de conexión con SpaceLabs™ (" + err.message + ").(para desarrolladores: Verifica n8n y ngrok."), u: false });
     } finally {
       cargando = false;
       loadEl.style.display = "none";
@@ -271,7 +271,7 @@
   }
 
   function slReset() {
-    mensajes = [{ t: "Sesión reiniciada. ¿Qué proyecto navideño marciano diseñamos hoy? 🎄🔴🚀", u: false }];
+    mensajes = [{ t: " has  reiniciado la sesion. ¿Qué proyecto navideño marciano diseñamos hoy? 🎄🔴🚀", u: false }];
     render();
   }
 

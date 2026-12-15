@@ -1,160 +1,3 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpaceLabs™ [v1.7 FULL]</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html, body { width: 100%; height: 100%; background: transparent; overflow: hidden; }
-    .sl-box {
-      position: relative; width: 100%; height: 100%;
-      background: radial-gradient(circle at top right, rgba(31,78,61,0.32), transparent 45%), #241412;
-      border: 1.5px solid rgba(244,208,111,0.55); border-radius: 16px;
-      display: flex; flex-direction: column; overflow: hidden; color: #fff;
-    }
-    .sl-box::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 5;
-      background: repeating-linear-gradient(90deg, #C84B31 0 18px, #F4D06F 18px 36px, #2E7D5B 36px 54px);
-    }
-    .sl-snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
-    .sl-flake { position: absolute; top: -12px; color: rgba(255,248,235,0.45); animation: slfall linear infinite; }
-    @keyframes slfall {
-      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.65; }
-      85% { opacity: 0.5; }
-      100% { transform: translateY(560px) translateX(18px) rotate(360deg); opacity: 0; }
-    }
-    .sl-header {
-      position: relative; z-index: 3;
-      background: linear-gradient(95deg, #C84B31 0%, #9E3422 55%, #1F4E3D 100%);
-      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid rgba(244,208,111,0.35); flex-shrink: 0;
-    }
-    .sl-h-left { display: flex; align-items: center; gap: 10px; }
-    .sl-h-icon {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(255,255,255,0.18); border: 1px solid rgba(244,208,111,0.5);
-      display: flex; align-items: center; justify-content: center; font-size: 17px;
-    }
-    .sl-h-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
-    .sl-badge {
-      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-      background: rgba(23,13,10,0.45); border: 1px solid rgba(244,208,111,0.65); color: #F4D06F;
-    }
-    .sl-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 6px #4ade80; }
-    .sl-h-sub { font-size: 11.5px; color: rgba(255,245,230,0.9); margin-top: 2px; }
-    .sl-btn-reset {
-      background: rgba(23,13,10,0.35); border: 1px solid rgba(244,208,111,0.55);
-      color: #fff; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .sl-msgs {
-      position: relative; z-index: 3; flex: 1; padding: 14px 18px;
-      overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
-    }
-    .sl-row { display: flex; align-items: flex-end; gap: 8px; }
-    .sl-row.user { justify-content: flex-end; }
-    .sl-avatar {
-      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
-      background: linear-gradient(135deg, rgba(200,75,49,0.35), rgba(31,78,61,0.45));
-      border: 1px solid rgba(244,208,111,0.5);
-      display: flex; align-items: center; justify-content: center; font-size: 14px;
-    }
-    .sl-bubble {
-      max-width: 78%; padding: 10px 14px; border-radius: 14px;
-      font-size: 13.5px; line-height: 1.48; word-wrap: break-word;
-    }
-    .sl-row.user .sl-bubble {
-      background: linear-gradient(135deg, #C84B31, #E67E38);
-      border: 1px solid rgba(244,208,111,0.35);
-    }
-    .sl-row.bot .sl-bubble {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(230,126,56,0.35);
-    }
-    .sl-bubble strong { color: #F4D06F; }
-    .sl-img-wrap { position: relative; margin-top: 10px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(244,208,111,0.55); }
-    .sl-img-wrap img { display: block; width: 100%; max-width: 460px; height: auto; }
-    .sl-btn-dl {
-      position: absolute; top: 8px; right: 8px;
-      background: rgba(23,13,10,0.88); border: 1px solid rgba(244,208,111,0.75);
-      color: #F4D06F; padding: 5px 9px; border-radius: 7px; font-size: 11.5px; font-weight: 600; text-decoration: none;
-    }
-    .sl-loading {
-      position: relative; z-index: 3; display: none; align-items: center; gap: 8px;
-      font-size: 12px; color: #F4D06F; padding: 4px 18px 8px; flex-shrink: 0;
-    }
-    .sl-spin {
-      width: 13px; height: 13px; border: 2px solid rgba(244,208,111,0.3);
-      border-top-color: #F4D06F; border-radius: 50%; animation: slsp 0.8s linear infinite;
-    }
-    @keyframes slsp { to { transform: rotate(360deg); } }
-    .sl-shortcuts {
-      position: relative; z-index: 3; display: flex; gap: 8px;
-      padding: 0 18px 10px; overflow-x: auto; flex-shrink: 0;
-    }
-    .sl-s-btn {
-      background: linear-gradient(135deg, rgba(200,75,49,0.28), rgba(31,78,61,0.35));
-      border: 1px solid rgba(244,208,111,0.55); color: #F2B885;
-      padding: 5px 12px; border-radius: 16px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
-    }
-    .sl-bar {
-      position: relative; z-index: 3; border-top: 1px solid rgba(244,208,111,0.35);
-      background: rgba(23,13,10,0.92); padding: 10px 16px;
-      display: flex; gap: 10px; align-items: center; flex-shrink: 0;
-    }
-    .sl-inp {
-      flex: 1; background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(230,126,56,0.45); border-radius: 10px;
-      padding: 10px 13px; color: #fff; font-size: 13.5px; outline: none;
-    }
-    .sl-inp::placeholder { color: rgba(242,184,133,0.6); }
-    .sl-send {
-      width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid rgba(244,208,111,0.55);
-      background: linear-gradient(135deg, #C84B31, #1F4E3D);
-      color: #fff; font-size: 15px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-  </style>
-</head>
-<body>
-<div class="sl-box">
-  <div class="sl-snow" id="slSnow"></div>
-  <div class="sl-header">
-    <div class="sl-h-left">
-      <div class="sl-h-icon">🪐</div>
-      <div>
-        <div class="sl-h-title">
-          <span>SpaceLabs™ [v1.8 BETA]</span>
-          <span class="sl-badge">❄️ SOLSTICIO MARCIANO</span>
-          <span class="sl-dot"></span>
-        </div>
-        <div class="sl-h-sub">Estación de Diseño y simulacion marcianlo • TLIMM</div>
-      </div>
-    </div>
-    <button type="button" class="sl-btn-reset" onclick="slReset()">↻ Reiniciar</button>
-  </div>
-
-  <div class="sl-msgs" id="slMsgs"></div>
-
-  <div class="sl-loading" id="slLoading">
-    <div class="sl-spin"></div>
-    <span>SpaceLabs™ está pensando... ✨</span>
-  </div>
-
-  <div class="sl-shortcuts" id="slShortcuts">
-    <button type="button" class="sl-s-btn" onclick="slSend('Crea una simulacion analoga navideña en Marte')">simulacion analoga navideña en Marte 🔴🎄</button>
-    <button type="button" class="sl-s-btn" onclick="slSend('Crea una simulacion analoga navideña en la Luna')">simulacion analoga navideña en la Luna 🌕❄️</button>
-    <button type="button" class="sl-s-btn" onclick="slSend('Crea una nave espacial de exploración navideña')">Nave espacial de exploración navideña 🚀✨</button>
-  </div>
-
-  <div class="sl-bar">
-    <input type="text" id="slInp" class="sl-inp" placeholder="Escribe lo que simules..." maxlength="300" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();slSend();}">
-    <button type="button" class="sl-send" onclick="slSend()">➤</button>
-  </div>
-</div>
-
 <script>
   const WEBHOOK = "https://camelia-strangulable-shenita.ngrok-free.dev/webhook/3389c59f-873d-4775-8e05-49720eb3222c/chat";
   const STORE = "spacelabs_web_historial_v1";
@@ -165,13 +8,21 @@
   }
 
   let cargando = false;
-  let mensajes = JSON.parse(localStorage.getItem(STORE) || "[]");
+  let mensajes = [];
+  try {
+    mensajes = JSON.parse(localStorage.getItem(STORE) || "[]");
+    if (!Array.isArray(mensajes)) mensajes = [];
+  } catch (e) {
+    localStorage.removeItem(STORE);
+    mensajes = [];
+  }
+
   if (!mensajes.length) {
-    mensajes = [{ t: "¡Felices fiestas en el Planeta Rojo! 🎄🔴 Escribe o elige un atajo para diseñar|simular tu hábitat en Marte o la Luna. 🚀✨", u: false }];
+    mensajes = [{ t: "¡Felices fiestas en el Planeta Rojo! 🎄🔴 Escribe o elige un atajo para diseñar o simular tu hábitat en Marte o la Luna. 🚀✨", u: false }];
   }
 
   const snowEl = document.getElementById("slSnow");
-  ["❄", "✦", "•"].forEach((c, idx) => {
+  ["❄", "✦", "•"].forEach((c) => {
     for (let i = 0; i < 5; i++) {
       const el = document.createElement("span");
       el.className = "sl-flake";
@@ -192,7 +43,7 @@
   }
 
   function fmt(txt) {
-    return txt.replace(/!\[[^\]]*\]\(https?:\/\/[^\s)]+\)/gi, "").replace(/<img[^>]*>/gi, "").trim()
+    return String(txt).replace(/!\[[^\]]*\]\(https?:\/\/[^\s)]+\)/gi, "").replace(/<img[^>]*>/gi, "").trim()
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
   }
@@ -230,7 +81,7 @@
       msgsEl.appendChild(row);
     });
     msgsEl.scrollTop = msgsEl.scrollHeight;
-    localStorage.setItem(STORE, JSON.stringify(mensajes));
+    try { localStorage.setItem(STORE, JSON.stringify(mensajes)); } catch (e) {}
   }
 
   async function slSend(preset) {
@@ -262,7 +113,7 @@
       } catch (e) {}
       mensajes.push({ t: out, u: false });
     } catch (err) {
-      mensajes.push({ t: "Error de conexión con SpaceLabs™ (" + err.message + ").(para desarrolladores: Verifica n8n y ngrok."), u: false });
+      mensajes.push({ t: "Error de conexión con SpaceLabs™️ (" + err.message + "). (Para desarrolladores: Verifica n8n y ngrok).", u: false });
     } finally {
       cargando = false;
       loadEl.style.display = "none";
@@ -271,11 +122,9 @@
   }
 
   function slReset() {
-    mensajes = [{ t: " has  reiniciado la sesion. ¿Qué proyecto navideño marciano diseñamos hoy? 🎄🔴🚀", u: false }];
+    mensajes = [{ t: "Has reiniciado la sesión. ¿Qué proyecto navideño marciano diseñamos hoy? 🎄🔴🚀", u: false }];
     render();
   }
 
   render();
 </script>
-</body>
-</html>
